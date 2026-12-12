@@ -11,10 +11,10 @@ This manuscript develops an alternative computer-assisted lower-bound proof for 
 
 The companion programs check the local physical implications, language transfer, and all 643,977 joint potential inequalities. The analytical argument extends the lower bounds to nonperiodic configurations. No kernel-level formalization or independent peer review is claimed.
 
-This work was carried out with substantial assistance from GPT-6.2.
+GPT-6.2 substantially assisted mathematical reasoning, computational-checker development, proof review and manuscript drafting and editing.
 
-Prior results: [Tsujimura, 2026](https://doi.org/10.5281/zenodo.24927841); [Gomes and Wakabayashi](https://arxiv.org/abs/2608.01574).
+Prior results: [Tsujimura, December 2026](https://doi.org/10.5281/zenodo.24927841); [Tsujimura, November 2026](https://doi.org/10.5281/zenodo.24136393); [Gomes and Wakabayashi](https://arxiv.org/abs/2608.01574).
 
-Manuscript license: CC BY 4.0; original computational code: Apache-2.0, to the extent rights are held.
+Proposed manuscript license: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); original computational code and witness data: Apache-2.0 (see [LICENSE-code.txt](LICENSE-code.txt)), to the extent rights are held. Cited third-party works retain their own terms.
 
 Private pre-DOI preparation, not a released version.
