@@ -1,0 +1,261 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=23mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Joint-State Potential Proof for Locating Domination on Hexagonal Strips},pdfauthor={Timur Bakhodirkhodzhaev},pdfkeywords={locating domination; hexagonal strips; finite-state potentials; defect counting},pdfsubject={Graph theory; MSC2020 05C69, 05C85}}
+\DeclareMathSizes{12}{12}{9}{7}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{11}{11}{8}{8}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\linespread{1.00}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\F}{\mathcal F}
+\newcommand{\LD}{\mathrm{LD}}
+\title{A Joint-State Potential Proof for Locating Domination on Hexagonal Strips}
+\makeatletter
+\let\scientifictitle\@title
+\def\@title{\bfseries\scientifictitle}
+\makeatother
+\author{Timur Bakhodirkhodzhaev \quad {\small\href{https://orcid.org/0009-0009-0068-8582}{ORCID: 0009-0009-0068-8582}}}
+\date{Working manuscript --- revised 12 December 2026}
+\begin{document}
+\maketitle
+\begin{center}\small Working manuscript for scientific review. Not for distribution.\end{center}
+\begin{abstract}
+We develop an alternative computer-assisted proof approach for the known optimal locating-dominating densities \(1/3+1/[3k(k+c)]\) of infinite hexagonal strips, where \(k=3n+r\), \(n\ge4\), and \(c=4\) for \(r=1\) or \(c=2\) for \(r=2\). Typed defect sources, cyclic arc covers, a joint finite-state graph, and integer potentials yield the sharp global lower estimate; collars extend it to arbitrary infinite codes. We also give a separate facial tiling attaining the second bound. The numerical results are credited to Tsujimura. The finite certificates are reproducible using the accompanying integer data and Python code. A kernel-verified formalization is not claimed.
+\end{abstract}
+\textbf{Keywords:} locating domination, hexagonal strip, finite-state potential, defect counting, computer-assisted proof.
+
+\textbf{MSC2020 (provisional):} 05C69, 05C85.
+
+\section{Introduction and result}
+Let \(H_k\) have vertices \((x,y)\in\Z\times\{0,\ldots,k-1\}\), horizontal neighbors \((x\pm1,y)\), and a vertical neighbor \((x,y+(-1)^{x+y})\) when the latter lies in the strip. A set \(S\) is locating-dominating if every vertex outside \(S\) has a nonempty open-neighborhood signature in \(S\), and distinct vertices outside \(S\) have distinct signatures. No distinction requirement is imposed on vertices in \(S\). Write
+\[
+d(S)=\limsup_{R\to\infty}\frac{|S\cap B_R(o)|}{|B_R(o)|},
+\qquad \rho_k=\inf_{S\ {\rm LD}}d(S),
+\]
+where \(B_R(o)\) is a graph ball; the center does not affect the resulting density.
+
+The density formula was posed in Conjecture 9 of Gomes and Wakabayashi \cite{gomes}. The target of this manuscript is the following restricted-scope alternative proof of the known theorem of Tsujimura \cite{tsujimura2026}.
+\begin{theorem}\label{thm:main}
+For \(n\ge4\) and \(k=3n+r\), \(r=1,2\),
+\[
+ \rho_k=\begin{cases}
+  \displaystyle\frac13+\frac{1}{3k(k+4)},& r=1,\\[3pt]
+  \displaystyle\frac13+\frac{1}{3k(k+2)},& r=2 .
+ \end{cases}
+\]
+\end{theorem}
+The alternative lower bounds are the main contribution developed here. Appendix~\ref{app:tiles} also gives an explicit facial tiling attaining the second bound. The previously established matching upper bounds are credited to the published constructions in \cite{tsujimura2026,tsujimuraearlier}. The small widths and the zero residue class are not new claims of this work.
+
+Tsujimura's Lemma 2.3 establishes a local window inequality, with a potential on the two ends of a window of width \(k+4\) or \(k+2\); the proof in Appendix A contracts the strip width by six. Our approach uses a different finite abstraction. The central graph has only one or two rows, regardless of the exterior depth. The dependence on width is carried by the sizes and weights of arcs representing physical defects. We do not claim priority on the density formulas or a stronger local window inequality.
+
+\section{Defects and periodic strips}\label{sec:defect}
+The strip has no four-cycle, since two vertical edges at horizontally adjacent columns cannot connect the same pair of rows. Distinct vertices therefore have at most one common neighbor. For a dominating set the only possible equality of signatures of distinct unselected vertices is equality of singleton signatures. Consequently, the locating condition is equivalent to requiring that each selected vertex have at most one private unselected neighbor.
+
+Let \(t(v)=|N(v)\cap S|\). For \(v\in S\), let \(p(v)\) count its private unselected neighbors; for convenience set it to zero otherwise. Define
+\[
+ E(v)=\begin{cases}4-\deg(v)+t(v)-p(v),&v\in S,\\
+ \max(t(v)-2,0),&v\notin S.
+ \end{cases}
+\]
+All values are nonnegative integers: selected vertices have degree at most three and at most one private neighbor; unselected vertices have at least one selected neighbor. In a sufficiently long even period \(P\), write \(m\) for the number of selected vertices and \(Q\) for the sum of \(E\) over the period. If \(U_i\) is the number of unselected vertices with \(i\) selected neighbors, \(1\le i\le3\), then \(\sum_{v\in S}p(v)=U_1\) and the number of selected--unselected incidences is \(U_1+2U_2+3U_3\). Summing the selected term and the unselected term gives
+\[
+Q=4m-(U_1+2U_2+3U_3)-U_1+U_3
+=6m-2kP. \tag{1}\label{eq:defect}
+\]
+Any even period can be repeated to ensure that short neighborhoods and the individual source arcs do not alias in the cyclic quotient. Both \(Q\) and \(m\) scale in the same proportion as \(P\).
+
+\section{Typed sources and their propagation}\label{sec:source}
+Use vertex labels \(1\) for selected vertices, \(2\) for private unselected vertices, and \(0\) for the other unselected vertices. Across a cut the oriented seam symbol is \(3s+t\), with exterior label \(s\) and interior label \(t\), when this number belongs to \(\{1,3,4,5,7\}\); otherwise the symbol is zero.
+
+Let \(\F\) be the factor language recognized by the following nondeterministic automaton, with all six states initial and accepting, and with the additional forbidden factor \(313\).
+\[
+\begin{array}{c|l}
+\text{state}&\text{symbol}\mapsto\text{possible next states}\\\hline
+0&0\mapsto0,\ 1\mapsto1\\
+1&3\mapsto2,\ 0\mapsto3,5\\
+2&1\mapsto1,\ 0\mapsto4\\
+3&3\mapsto2\\
+4&1\mapsto1\\
+5&0\mapsto5
+\end{array}
+\]
+The determinized state consists of the reachable subset and the last two symbols. All-zero words are accepted; factors of accepted words are accepted.
+
+For a cut after \(3a\) rows, index the exterior bands by \(j=0,\ldots,a-1\). Call a source exceptional if it lies on the outer row at an even column, is selected, and has a selected neighbor. Give a site in band \(j\) radius
+\[
+ R(a,j)=
+ \begin{cases}
+ 3a+1,& j=0\text{ and exceptional},\\
+ 3a,& j=0\text{ and otherwise},\\
+ 3(a-j)+1,& j\ge1 .
+ \end{cases}
+\]
+For an interval \(I\) of seam samples (spacing two in column coordinates), its ancestor set is the union, over all samples, of sites within their respective typed radii. It is a set, not a multiset.
+
+\begin{lemma}\label{lem:source}
+If the sum of physical defects in the ancestor set is zero, every seam symbol on \(I\) is zero. If the sum is at most one, the seam word on \(I\) belongs to \(\F\).
+\end{lemma}
+\begin{proof}[Proof structure and finite checks]
+Use the five finite implications specified and checked in Appendix~\ref{app:kernels}. Translate the target sample to an even column in the local three-row frame. For \(a=1\), the typed zero check uses all three-row centers within distance three and only exceptional outer centers at distance four. The ancestor union contains all of these centers for each target sample. The boundary unit injection uses precisely the same union of centers for an entire interval. These are the zero and one-unit base cases.
+
+For the step from \(a\) to \(a+1\), write the target sample interval as \([u,v]\) with spacing two. The previous seam samples lie in \([u-3,v+3]\). Earlier radii grow by three, so the entire earlier ancestor union is included in the new union. All latest-band centers in columns \([u-4,v+4]\) are also included and are disjoint from the earlier union. With zero total charge the earlier seam is inactive by induction, so the interior zero transfer applies at each target sample. With total at most one, either the latest band has zero charge and the earlier word satisfies \(\F\), or the latest band has the sole unit and the earlier seam is zero. The perfect transfer and unit injection respectively establish \(\F\) for the target. This is induction for every \(a\) and every finite interval, not a bound on the number of layers or the length of words. Reflection \((x,y)\mapsto(x+(k\bmod2),k-1-y)\) preserves the graph and its labels and charges, so the same result holds on the other side.
+\end{proof}
+Every actual physical strip supplies a path in the local column graph: its actual labels satisfy the tested vertex predicates, and each transition keeps both shared columns. Thus the finite implications apply to the original configuration, not to an independently realizable pair of seam words. The five implications and the separate vertical-pair implication are checked by the accompanying Python programs. The induction, rather than testing a list of widths, proves the asserted ancestor property.
+
+\section{A joint central graph}\label{sec:joint}
+Fix \(k=3a+r+3b\) with \(a,b\ge2\) and \(r=1,2\). Translate the central rows to \(0,\ldots,r-1\), adjusting the column parity by \(3a\bmod2\). Group successive columns of local phases \(1,0\) into cells. The lower seam sample is in the first column and the upper sample in the second for \(r=1\), or in the first for \(r=2\). Both seam symbols are oriented from the exterior towards the center.
+
+An arc is a cyclic interval of cells, of weight one (light) or two (heavy), of length at least four or equal to the full circle. For a side let \(A_i\) denote the identities of arcs containing cell \(i\). We require the following two properties of the infinite lift:
+\begin{enumerate}
+\item On a contiguous interval containing no live arc, all seam symbols are zero.
+\item On a contiguous interval consisting of an optional zero prefix, one uninterrupted run in which the only live identity is the same light arc, and an optional zero suffix, the seam word belongs to \(\F\).
+\end{enumerate}
+The second condition concerns a single uninterrupted episode, not arbitrary intervals meeting only one cyclic identity. This distinction is essential because one cyclic arc can have several disjoint copies on the infinite line.
+
+A cell is perfect if all its central defects are zero. To construct the necessary physical graph, retain the \(r\) inner rows and the halo rows \(-1,r\). Inner and crossing-halo labels are ternary; a noncrossing halo needs only its selected bit. A state consists of phase and two successive columns. A transition appends the next column, enforcing the following on the current column. A selected inner vertex has no selected neighbor and exactly one private neighbor; an unselected inner vertex has one or two selected neighbors, with label \(2\) exactly when it has one. On unselected crossing-halo vertices check the private flag from the three actual neighbors. Selected halo vertices require no further condition. This is a necessary relaxation of the physical strip; no inverse lift is needed.
+
+Pair phase-\(1\) and phase-\(0\) transitions and label each pair by its two seam symbols. Retain every endpoint, including transient endpoints. Iterative refinement of classes by their labelled outgoing target classes yields a quotient: take the union of all projected literal transitions. Projection is checked for every pair. The quotient is still a necessary relaxation, not an assertion that every projected walk extends to a whole strip.
+
+\subsection{Side states and event prices}
+At a cell record zero, a sole light identity, a sole heavy identity, or multiple identities. The capped mass is \(\mu_i=\min(2,\sum_{A\in A_i}w_A)\). For sole arcs record a capped age in \(\{1,2,3,4\}\). For a sole light also record the determinized \(\F\)-state. A zero state stores two \(\F\)-states separately: one for a preceding light episode with following zeros, one for the present zero prefix. The following update rules describe the complete machine.
+
+A continuing zero requires symbol zero and advances both histories. Entry from zero to a light advances the zero-prefix history. Continuing the same light advances its stored state; a change to another light restarts from the all-initial state. Exit from light to zero advances the previous light history by zero and initializes a fresh zero-prefix history. Entry to light from multiple or heavy restarts from all-initial; entry to zero from these states initializes both histories. Heavy and multiple do not constrain seam language. A known birth starts at age one, a continuing sole arc ages up to four, and departure to zero or a different sole arc requires age four. Entry from multiple is relaxed to age four. Heavy-to-heavy may pretend continuation even when the identity changes, which only weakens the required price.
+
+For each transition charge the following minimum number of events: zero to/from a sole arc one, zero to/from multiple two, sole to/from multiple one, different sole arcs two, continuing statuses zero. The cost is \(3/4\) per event for \(r=1\). For \(r=2\), the base cost is \(1/2\) per event, plus \(1/2\) if a sole heavy arc changes to/from zero or light. The costs never exceed the corresponding actual starts and ends of arcs. In particular, transitions involving multiple need only the base price. The age restriction is sound because an arc lasts at least four cells; the relaxation from multiple avoids assuming an unobserved birth. The zero and light histories use only the episodes specified above. At the start of a finite path take both side states to be fictitious multiple states, so all physical start nodes are allowed. The extra initial price is bounded by \(3\) for \(r=1\), \(2\) for \(r=2\).
+
+\subsection{Integer potential and central defects}
+Let \(G_r\) be the product of the quotient central graph and the two side machines. Retain all states reachable from the fictitious initial states at every physical node. The exact finite certificate provides \(D\) with
+\[
+D(v)-D(u)\ \ge\ s_r(2-\mu_L(v)-\mu_R(v)-c(u,v)),\qquad
+(s_1,s_2)=(4,2),
+\tag{2}\label{eq:potential}
+\]
+where \(c\) is the recorded event price. The potential lies in \([0,7]\) or \([0,3]\), respectively. The independently reconstructed finite model and saved witness give the following counts.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+&\(r=1\)&\(r=2\)\\\midrule
+Raw column edges&2124&19357\\
+Paired column edges&3600&21636\\
+Quotient vertices&15&101\\
+Quotient labelled edges&98&476\\
+Reachable product states&5415&16907\\
+Literal successor inequalities&184587&459390\\\bottomrule
+\end{tabular}
+\end{center}
+All inequalities are checked with integers. The state table is generated from the literal rules; the verification checks closure, initialization, bounds and every successor inequality, not merely a sample of cycles. The complete comparison count is \(643977\). Decrementing a positive destination potential on a tight edge violates a check in each residue. The check is finite and does not rely on an optimization solver or on an assumed finite width.
+
+Let \(P=2N\) be a period, and \(Q_C\) the sum of defects in the central rows. Let \(C\) be the sum of actual event prices on the two sides. If the cells are all perfect, follow repeated copies of the period and telescope (2); divide by the number of repetitions to remove the bounded endpoint and initial terms. Otherwise, split the circle at its charged cells into maximal perfect blocks. Their number is at most the number \(B\) of charged cells, and \(B\le Q_C\). Each perfect block incurs an initial charge of at most \(3\) or \(2\), plus an endpoint potential difference of at most \(7/4\) or \(3/2\). Each charged cell has deficit at most two. Sum the internal event costs, discarding the nonnegative events crossing cuts. Thus,
+\[
+ P\le\sum_i(\mu_L(i)+\mu_R(i))+C+\gamma_r Q_C,
+ \qquad(\gamma_1,\gamma_2)=(7,6). \tag{3}\label{eq:central}
+\]
+The constants dominate \(2+3+7/4\) and \(2+2+3/2\), respectively. This includes arbitrary numbers of central defects and full-circle arcs, whose true event count is zero. A light or heavy arc of length \(\ell\) contributes at most \(w\ell+2e_w\), with \(e_1=e_2=3/4\) for \(r=1\) and \(e_1=1/2,e_2=1\) for \(r=2\).
+
+\section{Paying for arcs with physical defects}\label{sec:group}
+An individual positive source covers the sampled cells within its typed radius. Its arc has length at least four. Repeat the period so that \(N>3\max(a,b)+2\) and \(P>10\). Individual arcs have unambiguous short lifts; the radius bound ensures that a light interval has length strictly less than \(N\).
+
+On the first three rows of a side, form the graph on positive sites by joining sites with cyclic horizontal separation at most five, regardless of their row. Group exactly those components containing an exceptional source. Leave all other sites as singletons. This partition is independent of the side depth. Each grouped component contains a selected neighbor pair with horizontal separation at most one. Its charge \(q\) is at least three. Indeed, charge two would force both selected sites to have charge one. A horizontal selected neighbor in the degree-two outer row has charge at least two, while a vertical charge-one pair forces a further positive site in the first three rows within horizontal distance five, by the local pair lemma in Appendix~\ref{app:kernels}. All groups therefore satisfy \(q\ge z\) and \(q\ge3\), where \(z\) is the number of sites.
+
+Choose a spanning tree containing the distinguished pair edge; lift along short signed cyclic differences, obtaining a horizontal diameter
+\(d\le1+5(z-2)\).
+The projection of the integer interval hull extended by \(3a+1\) on both sides is a cyclic arc (possibly the whole circle), covering all source arcs of the component. Its sampled length is at most \(3a+2+\lfloor d/2\rfloor\). Give it weight two. For singleton sources use weight one for charge one and two for charge at least two.
+
+The two episode conditions in Section~\ref{sec:joint} now hold on the physical infinite lift. If no arc touches an interval, the ancestor set has no positive source. In an isolated light episode, every positive ancestor must project to the singleton underlying that arc. The exact interval for this light source has length less than \(N\). Two distinct lifted copies of it are separated by an inactive gap. An interval whose light part is a single uninterrupted run cannot intersect two such copies; hence its physical ancestor union contains at most one positive site, of charge one. Lemma~\ref{lem:source} gives the required word property. This reasoning does not assert that a long arbitrary interval with just one residue identity has charge at most one.
+
+Put \(B_a=3a+5/2\) for \(r=1\), \(B_a=3a+2\) for \(r=2\). For a grouped component the price is at most \(2\ell+2\le6a+6+d\). If \(z=2\) it is at most \(6a+7\le(3a+2)q\); if \(z\ge3\) it is at most \(6a+5z-3\le(3a+2)z\), since \(a\ge2\). First-band ungrouped sites are not exceptional, so \(\ell\le3a+1\). A light costs at most \(3a+5/2\) or \(3a+2\); a heavy costs at most \((3a+1)E+3/2\) or \((3a+1)E+2\) for \(E\ge2\). Both are covered by \(B_aE\). In a later band \(j\ge1\), the price is at most \([3(a-j)+2]E+2\le(3a+2)E\). Thus, the entire exterior cost is at most \(B_a Q_{\rm side}\), without bounds on component size, winding, or total charge.
+
+\section{Two balanced cuts and the sharp estimate}
+Use the cuts \((a,b)=(\lfloor n/2\rfloor,\lceil n/2\rceil)\) and its swap. For each cut, (3) and Section~\ref{sec:group} give a sum of two side costs and a central cost. Average on the \emph{same} physical configuration. A source remaining on the same side has mean coefficient at most \(3n/2+5/2\) or \(3n/2+2\); the grouped first-band components have identical membership in both cuts. If \(n\) is odd, sites switching central/side status are outside the outermost grouped bands, and whenever on a side their distance in bands from the seam is at most one. Their arc length is at most five, so their price is at most \(5E+2\le7E\). Their central price is also at most \(7E\) (or \(6E\)). For \(n\ge4\) these coefficients are no larger than the desired averaged coefficient. For even \(n\) the cuts coincide. Consequently,
+\[
+ P\le\frac{k+c_r}{2}Q,\qquad(c_1,c_2)=(4,2).
+\]
+Using (1) gives \(m/(kP)\ge 1/3+1/[3k(k+c_r)]\).
+
+\section{Arbitrary infinite configurations and attainment}
+For an arbitrary LD set and any interval of \(L\) consecutive columns, retain that interval and attach four all-selected columns on both sides, with one extra all-selected column if needed for even period. Repeat the resulting word. To see the LD condition directly, the positive hitting constraints are \(N[v]\) and \(\{v,w\}\cup(N(v)\mathbin\triangle N(w))\) for distinct centers with intersecting open neighborhoods. These are equivalent to LD: the first supports enforce domination, and the second enforce a distinguishing selected vertex whenever both centers are unselected. Disjoint open neighborhoods have distinct nonempty signatures automatically. Intersecting open neighborhoods put the centers at distance at most two, and every vertex of their combined support lies at most one edge from its center, so the column diameter is at most four. Each support meeting a collar is hit, and each other support lies inside a single retained translate because the collars have width at least four. There it is hit by the original set. An even period preserves graph parity; hence this is an actual LD set. Its period is \(L+c\), \(8\le c\le9\), and its sensor count is \(m_I+kc\). Apply the periodic lower estimate to obtain
+\[
+ \frac{m_I}{kL}\ge \rho^\star_k - \frac{9(1-\rho^\star_k)}{L},\qquad
+ \rho^\star_k=\frac13+\frac1{3k(k+c_r)}.
+\]
+No assumption of a density limit or a periodic minimizer is made.
+
+For fixed \(k\), every edge changes the first coordinate by at most one. Conversely, a path can adjust to the required vertical parity by at most one horizontal step before each vertical step, then travel horizontally to its destination. This proves that the full-height interval of radius \(R-3(k-1)\) about the center column is contained in the graph ball of radius \(R\), which is contained in the full-height interval of radius \(R\). Their sizes differ by at most \(6k(k-1)\). For large \(R\), the discrepancy divided by the ball size tends to zero, uniformly in the horizontal center for fixed \(k\). The interval lower bound therefore implies the same graph-ball liminf, hence the required limsup lower bound. Comparing two centers changes the horizontal interval by only a bounded number of columns and the same vanishing relative error; the density definition is independent of the chosen center.
+
+For attainment use the explicit periodic constructions in Appendix B of Tsujimura \cite{tsujimura2026} (see also \cite{tsujimuraearlier}). For each residue in our domain the period is \(2(k+c_r)\) and the sensor count is \((2k(k+c_r)+2)/3\). The cited construction specifies all row words and their parity-preserving rotations, with a six-column contraction reducing local legality to finite base cases. We use only this attaining construction, not the cited lower-bound theorem, to obtain the matching upper bound. The period count and the interval/ball comparison give the stated density at every center. Appendix~\ref{app:tiles} gives a separate geometric attainment proof for residue two. Thus the infimum in Theorem~\ref{thm:main} is attained in both families.
+
+\section{Discussion and reproducibility}
+The method differs from the signed auxiliary-state induction of Tsujimura: it propagates defect influence, groups expensive sources into connected packets, couples the two seam languages in one central graph, and prices the starts and ends of covering arcs. The final inequality is global and periodic, extended to arbitrary inputs by a collar. We do not claim the stronger local window bound from this argument. Finite reachability and integer witness checks are distinguished from the analytic reduction and from kernel-level formalization.
+
+The companion \texttt{Computational-Evidence.zip} contains the saved numerical witnesses in JSON and the literal graph reconstruction and solver-free checking programs. The local physical implications, the language transfer and the joint potential are checked by \texttt{check-physical-zero-and-pair.py}, \texttt{check-typed-source.py} and \texttt{check-joint.py}, respectively. The programs use the Python standard library and require neither an optimizer nor a proof assistant. The analytic argument in Sections 2--7 establishes why these finite checks suffice for arbitrary original strips. This paper is a computer-assisted mathematical proof, not a claim of kernel-level formalization or external peer review.
+
+This work was carried out with substantial assistance from GPT-6.2.
+
+\appendix
+\section{Local finite kernels}\label{app:kernels}
+This appendix specifies the proof-critical finite obligations so that the reader can distinguish the computation from the all-width induction. All state graphs retain the two most recent physical columns and their phase. Inner labels are ternary, and halo labels are ternary only at crossing positions. Given a previous and current column, enumerate all right-column labels satisfying the row constraints. For each inner selected center compute \(E=4-\deg+t-p\), with \(p\le1\); for each inner outsider require \(t\ge1\) and the correct private flag, and compute \(E=\max(t-2,0)\). For an unselected crossing halo check its private flag, without imposing its charge. Keep every permitted edge with the exact charge. Do not remove transient states.
+
+\paragraph{Zero kernels.} Place the target at local even column \(0\). For the typed boundary test, require zero charge at all three-row centers in columns \(-3,\ldots,3\) and count the outer center at each extreme \(-4,4\) only when it is selected with a selected neighbor. Start with every compatible phase-zero state. At each of the nine columns, keep every successor satisfying the corresponding charge filter, and at column zero require an active upper seam. The successive state counts are \(1480,426,208,189,54,96,50,6,0\); omission of both extreme filters leaves \(200\) final states. A separate refined boundary test also has zero final states: its required perfect-center offsets are \(\{-4,-3,-1,0,1,3,4\}\) on row zero, \(\{-2,0,2\}\) on row one and \(\{-1,0,1\}\) on row two, allowing isolated selected charge-one sites at the two extreme outer positions.
+
+For the interior zero test require all band centers in columns \(-4,\ldots,4\) perfect, inactive lower seams at offsets \(-3,-1,1,3\), and an active upper seam at zero. Starting from all compatible phase-zero states gives the successive counts \(5952,1704,1248,756,324,384,300,24,0\). No path satisfying either zero-test counterexample can occur in an actual strip. The coordinate translation at each layer matches its vertical-edge parity.
+
+\paragraph{Perfect language transfer.} For even target samples \([u,v]\), impose zero charge in \([u-4,v+4]\) and the lower language in \([u-3,v+3]\). Use a zero prefix edge at \(u-4\), one lower-constrained prefix pair, target pairs (lower sample \(x-1\), then upper sample \(x\)), and two lower-constrained suffix pairs. Reachability in the product of the physical state and the two determinized language states has 13866 states; no rejecting upper path has an admissible suffix.
+
+\paragraph{Interior unit injection.} Impose total charge at most one in \([u-4,v+4]\), and zero lower samples in \([u-3,v+3]\). Two prefix pairs are followed by target pairs (upper \(x\), then lower \(x+1\)) and three suffix edges. The product with used charge and the upper language state has 6060 reachable states, with no rejection admitting a suffix.
+
+\paragraph{Typed boundary injection.} Impose total charge at most one on the first three rows in \([u-3,v+3]\), additionally counting the extreme outer centers at \(u-4,v+4\) precisely when selected with a selected neighbor. In the full graph retain charges from zero to twelve; exact reconstruction of per-row charges determines the extreme contributions. Take one typed prefix edge and three ordinary prefix edges, then any nonempty sequence of target pairs and three suffix edges, the last typed. There are 70350 raw boundary edges and 1674 reachable product states. Omitting the extreme exceptional condition produces a rejecting path, as does inappropriate shortened padding in the interior experiments. These are controls on the necessary graph, not original code counterexamples.
+
+\paragraph{Vertical pair.} At an even outer column, suppose the selected outer and adjacent inner vertices each have charge one. Either another positive source is present in their column, or inspect all 236 central transitions with exactly the specified pair. Under zero-charge extensions of radius \(0,1,2,3,4,5\) the candidate counts are respectively \(236,76,54,22,2,0\). Thus, a distinct positive source must be within radius five in the first three rows. This enumeration uses the same literal full boundary graph as the zero and injection tests.
+
+The three-row interior graph for the perfect and injection checks contains 238104 edges of total charge zero or one, comprising 104076 and 134028 respectively. For any admissible target length the appropriate product path is explored by the finite closure calculation, including dead language states until admissible suffixes have been tested. Finite closure proves absence of rejecting paths of arbitrary length, not only words shorter than a test bound. Exact source data and program entry points are included in the companion computational archive.
+
+\section{A separate facial construction for residue two}\label{app:tiles}
+The known upper bound for \(k=3n+2\) can also be attained by a direct partition into elementary face tiles. This construction is separate from the credited row-word construction used in the formal candidate. We make no priority claim for the numerical bound.
+
+An elementary hexagonal face has lower row \(y\) and anchor \(x\), with \(x+y\) even. Its six vertices occupy columns \(x,x+1,x+2\) in rows \(y,y+1\). Select the three vertices on this face whose coordinate sum has a given parity. With even parity selected, call the tile \(U(x,y)\): the face and the third neighbors of its selected vertices occupy the five-site interval \([x-1,x+3]\) on row \(y\), the three-site interval \([x,x+2]\) on row \(y+1\), and the singleton \(\{x+1\}\) on row \(y+2\). For odd parity selected, call the tile \(D(x,y)\): its five-site interval is on row \(y+1\), its three-site interval is on row \(y\), and its singleton is on row \(y-1\). Omit the singleton if that row lies outside the strip.
+
+Any partition into these tiles defines an LD set: each selected vertex has its two face neighbors and its third neighbor, when present, inside its own tile. All are unselected. The three unselected face vertices each have two selected neighbors and every singleton or lateral ear has precisely one; each selected vertex has at most one such private neighbor. The tiles are disjoint, so no additional selected neighbor can change these signatures. The absence of four-cycles gives location as in Section~\ref{sec:defect}.
+
+Fix \(P=6n+8\) and take all anchors modulo \(P\):
+\[
+\begin{aligned}
+X_0&=\{0\}\cup\{8+6i:0\le i<n\},\\
+X_j&=\{8+3j+6i:0\le i\le n-j\},\quad 1\le j\le n,\\
+Y_j&=\{4-3j+6i:0\le i\le j\},\quad 0\le j\le n .
+\end{aligned}
+\]
+On lower row \(3j\), put \(U\)-tiles at \(X_j\) and \(D\)-tiles at \(Y_j\), for \(0\le j\le n\). For \(j<n\), also put \(D\)-tiles with lower row \(3j+1\) at \(X_{j+1}\) and \(U\)-tiles with lower row \(3j+2\) at \(Y_j\). Repeat by \(P\). The anchor parity is correct in each family: the respective anchor-plus-lower-row sums are even. Only the \(Y_0\) singleton below the bottom row and the \(X_n\) singleton above the top row are omitted.
+
+For completeness, write \(a=8+3j\) and \(b=4-3j\). For \(1\le j\le n\) the occupied intervals in a row are as follows; the last row type is used only for \(j<n\).
+\[
+\begin{array}{c|l|l}
+\text{row}&X\text{-family}&Y\text{-family}\\\hline
+3j &[a-1,a+6(n-j)+3]&[b,b+6j+2]\\
+3j+1 &[a,a+6(n-j)+2]&[b-1,b+6j+3]\\
+3j+2 &[a+1,a+6(n-j)+1]&[b-2,b+6j+4]
+\end{array}
+\]
+In row \(3j\), the \(U\)-bases at \(X_j\) alternate with the \(D\)-tips at \(X_{j+1}\) (none for \(j=n\)); the \(D\)-middles at \(Y_j\) alternate with the \(U\)-middles at \(Y_{j-1}\). In row \(3j+1\), the \(U\)-middles at \(X_j\) alternate with the \(D\)-middles at \(X_{j+1}\), and the \(D\)-bases at \(Y_j\) alternate with the \(U\)-tips at \(Y_{j-1}\). In row \(3j+2\), the \(U\)-tips at \(X_j\) alternate with the \(D\)-bases at \(X_{j+1}\), and the \(U\)-bases at \(Y_j\) alternate with the \(D\)-tips at \(Y_{j+1}\). Each of these alternating interval sequences is disjoint and consecutive, because successive anchors within each family differ by six and the other sequence fills exactly the intervening gap. The displayed blocks are consecutive modulo \(P\), of total length \(P\). For \(j=0\) the three \(Y\)-blocks are \([4,6]\), \([3,7]\), \([2,8]\), with complementary \(X\)-blocks \([7,P+3]\), \([8,P+2]\), \([9,P+1]\). These follow by substituting the special anchor \(0\) and the progression starting at \(8\). The top row \(3n+1\) has no further row type. Thus, the intervals partition the strip.
+
+There are \(2(n+1)^2\) tiles per period and three selected vertices per tile. The resulting density is
+\[
+\frac{6(n+1)^2}{(3n+2)(6n+8)}
+=\frac13+\frac{1}{3k(k+2)}.
+\]
+This construction is an analytic attainment argument for the second family only, not a restriction imposed on the unrestricted lower-bound proof.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{gomes} A. C. Gomes and Y. Wakabayashi. \emph{Optimal and quasi-optimal locating-dominating densities in the infinite hexagonal grid with a finite number of rows}. \href{https://arxiv.org/abs/2608.01574}{arXiv:2608.01574} (2026), Conjecture 9.
+\bibitem{tsujimura2026} Y. Tsujimura. \emph{Equality in the one-third bound for locating domination: Exact densities on hexagonal strips and counting on subcubic planar graphs}. Preprint, version 1.0, 7 December 2026. \href{https://doi.org/10.5281/zenodo.24927841}{doi:10.5281/zenodo.24927841}.
+\bibitem{tsujimuraearlier} Y. Tsujimura. \emph{Locating-dominating sets in hexagonal strips: minimum density 1/3 exactly at widths divisible by 3}. Version 1.1.0, 11 November 2026. \href{https://doi.org/10.5281/zenodo.24136393}{doi:10.5281/zenodo.24136393}.
+\end{thebibliography}
+\end{document}
