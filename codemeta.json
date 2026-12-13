@@ -23,5 +23,20 @@
     "defect counting",
     "computer-assisted proof"
   ],
-  "relatedLink": "https://doi.org/10.5281/zenodo.25118745"
+  "relatedLink": "https://doi.org/10.5281/zenodo.25118745",
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "A Joint-State Potential Proof for Locating Domination on Hexagonal Strips",
+    "identifier": "10.5281/zenodo.25118745",
+    "url": "https://doi.org/10.5281/zenodo.25118745",
+    "version": "1.0.0",
+    "creativeWorkStatus": "Preprint",
+    "author": [
+      {
+        "@type": "Person",
+        "@id": "https://orcid.org/0009-0009-0068-8582",
+        "name": "Timur Bakhodirkhodzhaev"
+      }
+    ]
+  }
 }

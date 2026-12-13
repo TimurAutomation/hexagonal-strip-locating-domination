@@ -11,10 +11,11 @@ This manuscript develops an alternative computer-assisted lower-bound proof for 
 [Theorem 1](Article.en.pdf#page=1): for integer n ≥ 4, the exact minimum locating-domination densities are 1/3 + 1/[3k(k+4)] when k = 3n+1 and 1/3 + 1/[3k(k+2)] when k = 3n+2. Both cases are attained. See the [lower-bound argument](Article.en.pdf#page=2) and the [attainment argument](Article.en.pdf#page=7), including the [separate facial tiling](Article.en.pdf#page=9) for the second family.
 
 ## Files
+- [Article reader](Article.en.md).
 - [Article (PDF)](Article.en.pdf) and [LaTeX source](Article.en.tex).
-- [Computational evidence](Computational-Evidence.zip): numerical witnesses, Python standard-library checkers, and checksums. Extract and follow the enclosed README; do not use Python -O.
+- Computational evidence (companion release asset, exact identity in [PROOF-ASSET.json](PROOF-ASSET.json)): numerical witnesses, Python standard-library checkers, and checksums. Extract and follow the enclosed README; do not use Python -O.
 - [Citation](CITATION.cff) and [software metadata](codemeta.json).
-- [Code and witness-data license](LICENSE-code.txt).
+- [Rights and attribution](LICENSING.md) and [code license](LICENSE-code.txt).
 
 The companion programs check the local physical implications, language transfer, and all 643,977 joint potential inequalities. The analytical argument extends the lower bounds to nonperiodic configurations. No kernel-level formalization or independent peer review is claimed.
 
