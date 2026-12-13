@@ -13,7 +13,7 @@ This manuscript develops an alternative computer-assisted lower-bound proof for 
 ## Files
 - [Article reader](Article.en.md).
 - [Article (PDF)](Article.en.pdf) and [LaTeX source](Article.en.tex).
-- Computational evidence (companion release asset, exact identity in [PROOF-ASSET.json](PROOF-ASSET.json)): numerical witnesses, Python standard-library checkers, and checksums. Extract and follow the enclosed README; do not use Python -O.
+- [Computational evidence (ZIP)](https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.1/Computational-Evidence.zip) (companion release asset, exact identity in [PROOF-ASSET.json](PROOF-ASSET.json)): numerical witnesses, Python standard-library checkers, and checksums. Extract and follow the enclosed README; do not use Python -O.
 - [Citation](CITATION.cff) and [software metadata](codemeta.json).
 - [Rights and attribution](LICENSING.md) and [code license](LICENSE-code.txt).
 
