@@ -13,10 +13,17 @@
     "abstract": "We develop an alternative computer-assisted proof approach for the known optimal locating-dominating densities 1/3+1/[3k(k+c)] of infinite hexagonal strips, where k=3n+r, n≥4, and c=4 for r=1 or c=2 for r=2. Typed defect sources, cyclic arc covers, a joint finite-state graph, and integer potentials yield the sharp global lower estimate; collars extend it to arbitrary infinite codes. We also give a separate facial tiling attaining the second bound. The numerical results are credited to Tsujimura. The finite certificates are reproducible using the accompanying integer data and Python code. A kernel-verified formalization is not claimed.",
     "keywords": [
       "locating domination",
+      "locating-dominating sets",
       "hexagonal strips",
-      "finite-state potentials",
+      "hexagonal lattices",
+      "domination in graphs",
+      "graph theory",
+      "infinite graphs",
+      "optimal density",
+      "finite-state methods",
+      "integer potentials",
       "defect counting",
-      "computer-assisted proof"
+      "computer-assisted proofs"
     ],
     "msc": [
       "05C69",
@@ -39,10 +46,17 @@
         "abstract": "We develop an alternative computer-assisted proof approach for the known optimal locating-dominating densities 1/3+1/[3k(k+c)] of infinite hexagonal strips, where k=3n+r, n≥4, and c=4 for r=1 or c=2 for r=2. Typed defect sources, cyclic arc covers, a joint finite-state graph, and integer potentials yield the sharp global lower estimate; collars extend it to arbitrary infinite codes. We also give a separate facial tiling attaining the second bound. The numerical results are credited to Tsujimura. The finite certificates are reproducible using the accompanying integer data and Python code. A kernel-verified formalization is not claimed.",
         "keywords": [
           "locating domination",
+          "locating-dominating sets",
           "hexagonal strips",
-          "finite-state potentials",
+          "hexagonal lattices",
+          "domination in graphs",
+          "graph theory",
+          "infinite graphs",
+          "optimal density",
+          "finite-state methods",
+          "integer potentials",
           "defect counting",
-          "computer-assisted proof"
+          "computer-assisted proofs"
         ]
       }
     },

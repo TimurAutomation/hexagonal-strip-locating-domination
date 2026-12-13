@@ -3,7 +3,7 @@
 \usepackage[margin=23mm,top=18mm,bottom=18mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={A Joint-State Potential Proof for Locating Domination on Hexagonal Strips},pdfauthor={Timur Bakhodirkhodzhaev},pdfkeywords={locating domination; hexagonal strips; finite-state potentials; defect counting; computer-assisted proof},pdfsubject={Graph theory; MSC2020 05C69, 05C85; DOI 10.5281/zenodo.25118745}}
+\hypersetup{pdftitle={A Joint-State Potential Proof for Locating Domination on Hexagonal Strips},pdfauthor={Timur Bakhodirkhodzhaev},pdfkeywords={locating domination; locating-dominating sets; hexagonal strips; hexagonal lattices; domination in graphs; graph theory; infinite graphs; optimal density; finite-state methods; integer potentials; defect counting; computer-assisted proofs},pdfsubject={Graph theory; MSC2020 05C69, 05C85; DOI 10.5281/zenodo.25118745}}
 \DeclareMathSizes{12}{12}{9}{7}
 \DeclareMathSizes{10}{10}{8}{8}
 \DeclareMathSizes{11}{11}{8}{8}
@@ -40,7 +40,7 @@ We develop an alternative computer-assisted proof approach for the known optimal
 \end{abstract}
 \begingroup
 \renewcommand{\thefootnote}{}
-\footnotetext{\textbf{Keywords:} locating domination, hexagonal strips, finite-state potentials, defect counting, computer-assisted proof.\par\textbf{MSC2020:} 05C69 (primary), 05C85 (secondary).}
+\footnotetext{\textbf{Keywords:} locating domination, locating-dominating sets, hexagonal strips, hexagonal lattices, domination in graphs, graph theory, infinite graphs, optimal density, finite-state methods, integer potentials, defect counting, computer-assisted proofs.\par\textbf{MSC2020:} 05C69 (primary), 05C85 (secondary).}
 \endgroup
 
 \section{Introduction and result}
@@ -51,7 +51,7 @@ d(S)=\limsup_{R\to\infty}\frac{|S\cap B_R(o)|}{|B_R(o)|},
 \]
 where \(B_R(o)\) is a graph ball; the center does not affect the resulting density.
 
-The density formula was posed in Conjecture 9 of Gomes and Wakabayashi \cite{gomes}. The target of this manuscript is the following restricted-scope alternative proof of the known theorem of Tsujimura \cite{tsujimura2026}.
+The density formula was posed in Conjecture 9 of Gomes and Wakabayashi \cite{gomes}. The target of this manuscript is the following restricted-scope alternative proof of the theorem published by Tsujimura on 7 December 2026 \cite{tsujimura2026}.
 \begin{theorem}\label{thm:main}
 For \(n\ge4\) and \(k=3n+r\), \(r=1,2\),
 \[
@@ -203,7 +203,7 @@ For attainment use the explicit periodic constructions in Appendix B of Tsujimur
 \section{Discussion and reproducibility}
 The method differs from the signed auxiliary-state induction of Tsujimura: it propagates defect influence, groups expensive sources into connected packets, couples the two seam languages in one central graph, and prices the starts and ends of covering arcs. The final inequality is global and periodic, extended to arbitrary inputs by a collar. We do not claim the stronger local window bound from this argument. Finite reachability and integer witness checks are distinguished from the analytic reduction and from kernel-level formalization.
 
-The companion \texttt{Computational-Evidence.zip} contains the saved numerical witnesses in JSON and the literal graph reconstruction and solver-free checking programs. The local physical implications, the language transfer and the joint potential are checked by \texttt{check-physical-zero-and-pair.py}, \texttt{check-typed-source.py} and \texttt{check-joint.py}, respectively. The programs use the Python standard library and require neither an optimizer nor a proof assistant. The analytic argument in Sections 2--7 establishes why these finite checks suffice for arbitrary original strips. This paper is a computer-assisted mathematical proof, not a claim of kernel-level formalization or external peer review.
+The companion \texttt{Computational-Evidence.zip} contains the saved numerical witnesses in JSON and the literal graph reconstruction and solver-free checking programs. The local physical implications, the language transfer and the joint potential are checked by \texttt{check-physical-zero-and-pair.py}, \texttt{check-typed-source.py} and \texttt{check-joint.py}, respectively. The programs use the Python standard library and require neither an optimizer nor a proof assistant; see the research repository \cite{repository}. The analytic argument in Sections 2--7 establishes why these finite checks suffice for arbitrary original strips. This paper is a computer-assisted mathematical proof, not a claim of kernel-level formalization or external peer review.
 
 This work was carried out with substantial assistance from GPT-6.2.
 
@@ -267,5 +267,6 @@ This construction is an analytic attainment argument for the second family only,
 \bibitem{gomes} A. C. Gomes and Y. Wakabayashi. \emph{Optimal and quasi-optimal locating-dominating densities in the infinite hexagonal grid with a finite number of rows}. \href{https://arxiv.org/abs/2608.01574}{\underline{arXiv}} (2026), Conjecture 9.
 \bibitem{tsujimura2026} Y. Tsujimura. \emph{Equality in the one-third bound for locating domination: Exact densities on hexagonal strips and counting on subcubic planar graphs}. Preprint, version 1.0, 7 December 2026. \href{https://doi.org/10.5281/zenodo.24927841}{\underline{DOI}}.
 \bibitem{tsujimuraearlier} Y. Tsujimura. \emph{Locating-dominating sets in hexagonal strips: minimum density 1/3 exactly at widths divisible by 3}. Version 1.1.0, 11 November 2026. \href{https://doi.org/10.5281/zenodo.24136393}{\underline{DOI}}.
+\bibitem{repository} T. Bakhodirkhodzhaev. \emph{Computational evidence for locating domination on hexagonal strips}. Version 1.0.0 (2026). \href{https://github.com/TimurAutomation/hexagonal-strip-locating-domination}{\underline{Repository source}}.
 \end{thebibliography}
 \end{document}

@@ -17,7 +17,7 @@ $$
 \end{cases}
 $$
 
-The result applies to arbitrary locating-dominating sets, including nonperiodic sets, and does not assume that a density limit exists. Both bounds are attained. The exact numerical values and previously established matching constructions are credited to Tsujimura. The contribution is an alternative lower-bound proof and a separate facial tiling attaining the second bound.
+The result applies to arbitrary locating-dominating sets, including nonperiodic sets, and does not assume that a density limit exists. Both bounds are attained. The exact numerical values and previously established matching constructions are credited to [Yasuhito Tsujimura (7 December 2026)](https://doi.org/10.5281/zenodo.24927841). The contribution is an alternative lower-bound proof and a separate facial tiling attaining the second bound.
 
 [Theorem 1 in the article](Article.en.pdf#page=1).
 
@@ -37,6 +37,6 @@ The article and the companion integer witnesses contain the full argument and ne
 
 ## Keywords
 
-locating domination, hexagonal strips, finite-state potentials, defect counting, computer-assisted proof.
+locating domination, locating-dominating sets, hexagonal strips, hexagonal lattices, domination in graphs, graph theory, infinite graphs, optimal density, finite-state methods, integer potentials, defect counting, computer-assisted proofs.
 
 MSC2020: 05C69, 05C85.

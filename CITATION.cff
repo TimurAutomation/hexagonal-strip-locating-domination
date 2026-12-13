@@ -2,14 +2,22 @@ cff-version: 1.2.0
 message: "If you use the included software or numerical witnesses, please cite the accompanying article."
 title: "Computational evidence for locating domination on hexagonal strips"
 type: software
+repository-code: "https://github.com/TimurAutomation/hexagonal-strip-locating-domination"
 version: 1.0.0
 license: Apache-2.0
 keywords:
   - locating domination
+  - locating-dominating sets
   - hexagonal strips
-  - finite-state potentials
+  - hexagonal lattices
+  - domination in graphs
+  - graph theory
+  - infinite graphs
+  - optimal density
+  - finite-state methods
+  - integer potentials
   - defect counting
-  - computer-assisted proof
+  - computer-assisted proofs
 authors:
   - family-names: Bakhodirkhodzhaev
     given-names: Timur

@@ -18,10 +18,17 @@
   "runtimePlatform": "Python 3.10+",
   "keywords": [
     "locating domination",
+    "locating-dominating sets",
     "hexagonal strips",
-    "finite-state potentials",
+    "hexagonal lattices",
+    "domination in graphs",
+    "graph theory",
+    "infinite graphs",
+    "optimal density",
+    "finite-state methods",
+    "integer potentials",
     "defect counting",
-    "computer-assisted proof"
+    "computer-assisted proofs"
   ],
   "relatedLink": "https://doi.org/10.5281/zenodo.25118745",
   "referencePublication": {
@@ -38,5 +45,6 @@
         "name": "Timur Bakhodirkhodzhaev"
       }
     ]
-  }
+  },
+  "codeRepository": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination"
 }
