@@ -2,7 +2,7 @@
 
 ## Abstract
 
-We develop an alternative computer-assisted proof approach for the known optimal locating-dominating densities $1/3+1/[3k(k+c)]$ of infinite hexagonal strips, where $k=3n+r$, $n\ge4$, and $c=4$ for $r=1$ or $c=2$ for $r=2$. Typed defect sources, cyclic arc covers, a joint finite-state graph, and integer potentials yield the sharp global lower estimate; collars extend it to arbitrary infinite codes. We also give a separate facial tiling attaining the second bound. The numerical results are credited to Tsujimura. The finite certificates are reproducible using the accompanying integer data and Python code. A kernel-verified formalization is not claimed.
+We develop an alternative computer-assisted proof approach for the known optimal locating-dominating densities $1/3+1/[3k(k+c)]$ of infinite hexagonal strips, where $k=3n+r$, $n\ge4$, and $c=4$ for $r=1$ or $c=2$ for $r=2$. Typed defect sources, cyclic arc covers, a joint finite-state graph, and integer potentials yield the sharp global lower estimate; collars extend it to arbitrary infinite codes. We also give a separate facial tiling attaining the second bound. The numerical results are credited to Tsujimura. The finite certificates are reproducible using the accompanying integer data and Python code.
 
 ## Main results
 
@@ -27,7 +27,7 @@ On an even period $P$ with $m$ selected vertices, the nonnegative defect sum sat
 
 [Defect identity](Article.en.pdf#page=2) · [Typed source propagation](Article.en.pdf#page=3) · [Joint central graph and potentials](Article.en.pdf#page=4) · [Arc costs](Article.en.pdf#page=5) · [Balanced cuts and infinite configurations](Article.en.pdf#page=6) · [Attainment and reproducibility](Article.en.pdf#page=7) · [Local finite checks](Article.en.pdf#page=8) · [Facial tiling for residue two](Article.en.pdf#page=9).
 
-The finite checks require the companion computational archive. The proof does not claim a new numerical optimum, a stronger local window inequality, a result for the smaller widths or residue zero, or kernel-level formalization.
+The finite checks require the companion computational archive. The proof does not claim a new numerical optimum, a stronger local window inequality, or a result for the smaller widths or residue zero.
 
 ## Scope
 

@@ -17,7 +17,7 @@ This manuscript develops an alternative computer-assisted lower-bound proof for 
 - [Citation](CITATION.cff) and [software metadata](codemeta.json).
 - [Rights and attribution](LICENSING.md) and [code license](LICENSE-code.txt).
 
-The companion programs check the local physical implications, language transfer, and all 643,977 joint potential inequalities. The analytical argument extends the lower bounds to nonperiodic configurations. No kernel-level formalization or independent peer review is claimed.
+The companion programs check the local physical implications, language transfer, and all 643,977 joint potential inequalities. The analytical argument extends the lower bounds to nonperiodic configurations.
 
 This work was carried out with substantial assistance from GPT-6.2.
 
