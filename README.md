@@ -2,6 +2,10 @@
 
 Timur Bakhodirkhodzhaev ([ORCID](https://orcid.org/0009-0009-0068-8582)).
 
+[Read the article (PDF)](reading-edition/Article.en.pdf) · [LaTeX source](reading-edition/Article.en.tex) · [Archived version DOI](https://doi.org/10.5281/zenodo.25166098)
+
+Editorial reading copy: the mathematical text, references and evidence are unchanged; the DOI identifies the original archived files.
+
 Version 1.0.1. Editorial revision of the [first published version (1.0.0)](https://doi.org/10.5281/zenodo.25118745). DOI: [10.5281/zenodo.25166098](https://doi.org/10.5281/zenodo.25166098).
 
 This manuscript develops an alternative computer-assisted lower-bound proof for the known optimal locating-dominating densities of infinite hexagonal strips of widths k=3n+r, n>=4, r=1,2. A separate explicit facial tiling attains the second bound. The numerical results and the cited attaining constructions are credited to [Yasuhito Tsujimura (7 December 2026)](https://doi.org/10.5281/zenodo.24927841).
