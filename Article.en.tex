@@ -3,7 +3,7 @@
 \usepackage[margin=23mm,top=18mm,bottom=18mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={A Joint-State Potential Proof for Locating Domination on Hexagonal Strips},pdfauthor={Timur Bakhodirkhodzhaev},pdfkeywords={locating domination; hexagonal strips; finite-state potentials; defect counting},pdfsubject={Graph theory; MSC2020 05C69, 05C85}}
+\hypersetup{pdftitle={A Joint-State Potential Proof for Locating Domination on Hexagonal Strips},pdfauthor={Timur Bakhodirkhodzhaev},pdfkeywords={locating domination; hexagonal strips; finite-state potentials; defect counting; computer-assisted proof},pdfsubject={Graph theory; MSC2020 05C69, 05C85}}
 \DeclareMathSizes{12}{12}{9}{7}
 \DeclareMathSizes{10}{10}{8}{8}
 \DeclareMathSizes{11}{11}{8}{8}
@@ -23,17 +23,24 @@
 \let\scientifictitle\@title
 \def\@title{\bfseries\scientifictitle}
 \makeatother
-\author{Timur Bakhodirkhodzhaev \quad {\small\href{https://orcid.org/0009-0009-0068-8582}{ORCID: 0009-0009-0068-8582}}}
-\date{Working manuscript --- revised 12 December 2026}
+\author{Timur Bakhodirkhodzhaev}
+\date{13 December 2026}
 \begin{document}
-\maketitle
-\begin{center}\small Working manuscript for scientific review. Not for distribution.\end{center}
+\begin{center}
+{\fontsize{21}{25}\selectfont\bfseries A Joint-State Potential Proof for Locating Domination on Hexagonal Strips\par}
+\vspace{8pt}
+{\large Timur Bakhodirkhodzhaev\par}
+\vspace{5pt}
+{\small\href{https://orcid.org/0009-0009-0068-8582}{\underline{ORCID}} \quad 13 December 2026 \quad \href{https://doi.org/10.5281/zenodo.25118745}{\underline{DOI}}\par}
+\end{center}
+
 \begin{abstract}
 We develop an alternative computer-assisted proof approach for the known optimal locating-dominating densities \(1/3+1/[3k(k+c)]\) of infinite hexagonal strips, where \(k=3n+r\), \(n\ge4\), and \(c=4\) for \(r=1\) or \(c=2\) for \(r=2\). Typed defect sources, cyclic arc covers, a joint finite-state graph, and integer potentials yield the sharp global lower estimate; collars extend it to arbitrary infinite codes. We also give a separate facial tiling attaining the second bound. The numerical results are credited to Tsujimura. The finite certificates are reproducible using the accompanying integer data and Python code. A kernel-verified formalization is not claimed.
 \end{abstract}
-\textbf{Keywords:} locating domination, hexagonal strip, finite-state potential, defect counting, computer-assisted proof.
-
-\textbf{MSC2020 (provisional):} 05C69, 05C85.
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{\textbf{Keywords:} locating domination, hexagonal strips, finite-state potentials, defect counting, computer-assisted proof.\par\textbf{MSC2020:} 05C69, 05C85.}
+\endgroup
 
 \section{Introduction and result}
 Let \(H_k\) have vertices \((x,y)\in\Z\times\{0,\ldots,k-1\}\), horizontal neighbors \((x\pm1,y)\), and a vertical neighbor \((x,y+(-1)^{x+y})\) when the latter lies in the strip. A set \(S\) is locating-dominating if every vertex outside \(S\) has a nonempty open-neighborhood signature in \(S\), and distinct vertices outside \(S\) have distinct signatures. No distinction requirement is imposed on vertices in \(S\). Write
@@ -199,6 +206,8 @@ The companion \texttt{Computational-Evidence.zip} contains the saved numerical w
 
 This work was carried out with substantial assistance from GPT-6.2.
 
+\noindent\textbf{License.} Copyright 2026 Timur Bakhodirkhodzhaev. This manuscript is licensed under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International License (CC BY 4.0)}. The companion computational code and witness data are licensed under the \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License 2.0}, to the extent rights are held; third-party sources retain their own terms.
+
 \appendix
 \section{Local finite kernels}\label{app:kernels}
 This appendix specifies the proof-critical finite obligations so that the reader can distinguish the computation from the all-width induction. All state graphs retain the two most recent physical columns and their phase. Inner labels are ternary, and halo labels are ternary only at crossing positions. Given a previous and current column, enumerate all right-column labels satisfying the row constraints. For each inner selected center compute \(E=4-\deg+t-p\), with \(p\le1\); for each inner outsider require \(t\ge1\) and the correct private flag, and compute \(E=\max(t-2,0)\). For an unselected crossing halo check its private flag, without imposing its charge. Keep every permitted edge with the exact charge. Do not remove transient states.
@@ -254,8 +263,8 @@ This construction is an analytic attainment argument for the second family only,
 
 \begin{thebibliography}{9}
 \raggedright
-\bibitem{gomes} A. C. Gomes and Y. Wakabayashi. \emph{Optimal and quasi-optimal locating-dominating densities in the infinite hexagonal grid with a finite number of rows}. \href{https://arxiv.org/abs/2608.01574}{arXiv:2608.01574} (2026), Conjecture 9.
-\bibitem{tsujimura2026} Y. Tsujimura. \emph{Equality in the one-third bound for locating domination: Exact densities on hexagonal strips and counting on subcubic planar graphs}. Preprint, version 1.0, 7 December 2026. \href{https://doi.org/10.5281/zenodo.24927841}{doi:10.5281/zenodo.24927841}.
-\bibitem{tsujimuraearlier} Y. Tsujimura. \emph{Locating-dominating sets in hexagonal strips: minimum density 1/3 exactly at widths divisible by 3}. Version 1.1.0, 11 November 2026. \href{https://doi.org/10.5281/zenodo.24136393}{doi:10.5281/zenodo.24136393}.
+\bibitem{gomes} A. C. Gomes and Y. Wakabayashi. \emph{Optimal and quasi-optimal locating-dominating densities in the infinite hexagonal grid with a finite number of rows}. \href{https://arxiv.org/abs/2608.01574}{\underline{arXiv}} (2026), Conjecture 9.
+\bibitem{tsujimura2026} Y. Tsujimura. \emph{Equality in the one-third bound for locating domination: Exact densities on hexagonal strips and counting on subcubic planar graphs}. Preprint, version 1.0, 7 December 2026. \href{https://doi.org/10.5281/zenodo.24927841}{\underline{DOI}}.
+\bibitem{tsujimuraearlier} Y. Tsujimura. \emph{Locating-dominating sets in hexagonal strips: minimum density 1/3 exactly at widths divisible by 3}. Version 1.1.0, 11 November 2026. \href{https://doi.org/10.5281/zenodo.24136393}{\underline{DOI}}.
 \end{thebibliography}
 \end{document}

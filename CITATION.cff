@@ -1,16 +1,25 @@
 cff-version: 1.2.0
-message: "Working manuscript; use final released version for citation when available."
-title: "A Joint-State Potential Proof for Locating Domination on Hexagonal Strips"
+message: "If you use the included software or numerical witnesses, please cite the accompanying article."
+title: "Computational evidence for locating domination on hexagonal strips"
+type: software
+version: 1.0.0
+license: Apache-2.0
+keywords:
+  - locating domination
+  - hexagonal strips
+  - finite-state potentials
+  - defect counting
+  - computer-assisted proof
 authors:
   - family-names: Bakhodirkhodzhaev
     given-names: Timur
     orcid: "https://orcid.org/0009-0009-0068-8582"
-type: software
 preferred-citation:
-  type: unpublished
+  type: article
   title: "A Joint-State Potential Proof for Locating Domination on Hexagonal Strips"
   authors:
     - family-names: Bakhodirkhodzhaev
       given-names: Timur
       orcid: "https://orcid.org/0009-0009-0068-8582"
-  year: 2026
+  doi: "10.5281/zenodo.25118745"
+  url: "https://doi.org/10.5281/zenodo.25118745"
