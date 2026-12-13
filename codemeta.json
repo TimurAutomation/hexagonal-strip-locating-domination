@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "Computational evidence for locating domination on hexagonal strips",
   "description": "Python 3.10+ standard-library checkers and exact integer witnesses accompanying the article A Joint-State Potential Proof for Locating Domination on Hexagonal Strips. The programs reconstruct local physical and language implications and check the joint finite-state potential inequalities. This computational package is not a kernel-verified formal proof and does not claim independent peer review.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "@type": "Person",
     "givenName": "Timur",
@@ -30,13 +30,13 @@
     "defect counting",
     "computer-assisted proofs"
   ],
-  "relatedLink": "https://doi.org/10.5281/zenodo.25118745",
+  "relatedLink": "https://doi.org/10.5281/zenodo.25166098",
   "referencePublication": {
     "@type": "ScholarlyArticle",
     "name": "A Joint-State Potential Proof for Locating Domination on Hexagonal Strips",
-    "identifier": "10.5281/zenodo.25118745",
-    "url": "https://doi.org/10.5281/zenodo.25118745",
-    "version": "1.0.0",
+    "identifier": "10.5281/zenodo.25166098",
+    "url": "https://doi.org/10.5281/zenodo.25166098",
+    "version": "1.0.1",
     "creativeWorkStatus": "Preprint",
     "author": [
       {

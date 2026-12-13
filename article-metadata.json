@@ -1,8 +1,8 @@
 {
   "unified": {
     "title": "A Joint-State Potential Proof for Locating Domination on Hexagonal Strips",
-    "version": "1.0.0",
-    "doi": "10.5281/zenodo.25118745",
+    "version": "1.0.1",
+    "doi": "10.5281/zenodo.25166098",
     "authors": [
       {
         "name": "Timur Bakhodirkhodzhaev",
@@ -38,7 +38,7 @@
       "original_software": "Apache-2.0"
     },
     "first_manuscript_date": "2026-12-09",
-    "first_publication_date": null,
+    "first_publication_date": "2026-12-13",
     "revision_date": "2026-12-13",
     "localized_metadata": {
       "en": {

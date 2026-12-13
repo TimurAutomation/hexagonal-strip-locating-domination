@@ -3,7 +3,7 @@ message: "If you use the included software or numerical witnesses, please cite t
 title: "Computational evidence for locating domination on hexagonal strips"
 type: software
 repository-code: "https://github.com/TimurAutomation/hexagonal-strip-locating-domination"
-version: 1.0.0
+version: 1.0.1
 license: Apache-2.0
 keywords:
   - locating domination
@@ -29,6 +29,6 @@ preferred-citation:
     - family-names: Bakhodirkhodzhaev
       given-names: Timur
       orcid: "https://orcid.org/0009-0009-0068-8582"
-  version: 1.0.0
-  doi: "10.5281/zenodo.25118745"
-  url: "https://doi.org/10.5281/zenodo.25118745"
+  version: 1.0.1
+  doi: "10.5281/zenodo.25166098"
+  url: "https://doi.org/10.5281/zenodo.25166098"
